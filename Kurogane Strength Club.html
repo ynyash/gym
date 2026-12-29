@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kurogane Strength Club</title>
+<meta name="claude:search" content="A manga-style gym website in black ink on paper with hand-drawn, colored illustrations. A winding ink stroke flows down the page as you scroll. It has training programs, membership plans and a trial session form.">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7f6f2;--ink:#0a0a0a;--grey:#c9c8c3;--red:#e0402b;--gold:#efb63c;--blue:#7195b5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#121214;--ink:#f2f0ea;--grey:#45454a;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#121214;--ink:#f2f0ea;--grey:#45454a;color-scheme:dark}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.7 "Zen Kaku Gothic New",sans-serif;overflow-x:hidden;position:relative}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.09;background:radial-gradient(var(--ink) 28%,transparent 30%) 0 0/5px 5px;-webkit-mask:linear-gradient(115deg,#000,transparent 40%,transparent 65%,#000);mask:linear-gradient(115deg,#000,transparent 40%,transparent 65%,#000)}
+h1,h2,h3,.d{font-family:"Dela Gothic One",sans-serif;font-weight:400;line-height:1.08}
+h1{font-size:clamp(2.7rem,7vw,5.8rem)}h2{font-size:clamp(2rem,4.5vw,3.4rem);margin-bottom:28px}h3{font-size:1.4rem}
+a{color:inherit;text-decoration:none}
+nav,section,footer{position:relative;z-index:1;max-width:1120px;margin:auto;padding:24px clamp(20px,5vw,48px)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px}
+nav .d{font-size:1.25rem}nav .d b{color:var(--red);font-weight:400}
+nav div{display:flex;gap:28px;font-weight:700}nav div a:hover{box-shadow:0 3px var(--red)}
+section{padding-block:80px}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:32px;align-items:center;padding-block:40px 70px}
+.hero p{max-width:36ch;margin:22px 0 30px}
+.btn{display:inline-block;font:900 1rem "Zen Kaku Gothic New",sans-serif;padding:14px 28px;border:3px solid var(--ink);background:var(--ink);color:var(--paper);box-shadow:6px 6px 0 var(--red);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.panel{background:var(--paper);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);position:relative}
+.art{transform:rotate(1.2deg);padding:8px;background:linear-gradient(160deg,var(--paper) 45%,var(--grey))}
+svg.draw{display:block;width:100%;height:auto;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.w{fill:var(--paper)}.k{fill:var(--ink)}.r{fill:var(--red)}.g{fill:var(--gold)}.b{fill:var(--blue)}.s{fill:var(--grey)}
+.js .draw [pathLength]{stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0;transition:stroke-dashoffset 1.5s ease,fill-opacity .9s ease 1.2s}
+.js .in .draw [pathLength]{stroke-dashoffset:0;fill-opacity:1}
+.sfx{position:absolute;right:14px;top:6px;font-size:2.4rem;color:var(--red);-webkit-text-stroke:5px var(--paper);paint-order:stroke fill;transform:rotate(9deg);animation:thud 2.8s infinite}
+@keyframes thud{0%,80%,100%{scale:1}85%{scale:1.22}}
+.tape{position:relative;z-index:1;background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;transform:rotate(-1.5deg) scale(1.03);padding:10px 0}
+.tape span{display:inline-block;animation:run 24s linear infinite;font-size:1.3rem}
+@keyframes run{to{transform:translateX(-50%)}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.card{padding:22px}.card svg{margin-bottom:14px}
+.card:nth-child(2){translate:0 34px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border:3px solid var(--ink);background:var(--paper)}
+.steps div{padding:30px 24px}.steps div+div{border-left:3px solid var(--ink)}
+.steps b{display:block;font:400 3.6rem "Dela Gothic One",sans-serif;color:var(--red)}
+.price{font:400 2.4rem "Dela Gothic One",sans-serif;margin:10px 0}
+.card ul{list-style:"✦  ";padding-left:18px;margin-bottom:22px}
+.best{background:linear-gradient(170deg,var(--paper) 55%,color-mix(in srgb,var(--gold) 45%,var(--paper)))}
+.cta{padding:46px clamp(22px,5vw,56px)}
+form{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}
+input{flex:1 1 220px;font:inherit;padding:12px 16px;border:3px solid var(--ink);background:var(--paper);color:var(--ink)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:60px 30px}
+#ink{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:hidden;fill:none;stroke:var(--ink);stroke-linecap:round}
+#ink circle{stroke:none;fill:var(--ink);transition:r .5s cubic-bezier(.2,1.8,.4,1)}
+.js .rv{opacity:0;clip-path:inset(0 100% 0 0);transition:opacity .5s,clip-path .9s cubic-bezier(.7,0,.2,1)}
+.js .rv.in{opacity:1;clip-path:inset(-20px -20px -20px -20px)}
+@media(max-width:820px){.hero,.grid,.steps{grid-template-columns:1fr}.card:nth-child(2){translate:none}.steps div+div{border-left:0;border-top:3px solid var(--ink)}nav div{display:none}#ink{opacity:.55}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.art{background:linear-gradient(165deg,#f7f6f2 45%,#c9c8c3)}.hero-art{stroke:#0a0a0a;max-width:540px;margin:auto}.sk{fill:#eab28a}.sk2{fill:#f3c4a0}.sh{fill:#a9583f;opacity:.55}
+.sk path{stroke:#0a0a0a;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}.sk .w{fill:#fff}.sk .k{fill:#0a0a0a}.sk .n{fill:none}.sk .h{fill:url(#h);stroke:none}.sk .x{fill:url(#x);stroke:none}
+.figure{position:relative}.figure .sk{display:block;width:100%;max-width:600px;margin:auto;-webkit-mask:radial-gradient(ellipse 60% 58% at 50% 45%,#000 62%,transparent 100%);mask:radial-gradient(ellipse 60% 58% at 50% 45%,#000 62%,transparent 100%);background:radial-gradient(closest-side,#fff 55%,transparent)}
+.stage{position:relative;z-index:1;background:#fff;color:#0a0a0a;margin-block:40px}.ih{position:relative;z-index:2}.ih h2{margin-bottom:6px}
+.pit{position:relative;height:clamp(360px,62vw,600px)}#splat,#db{position:absolute;inset:0;width:100%;height:100%}#splat{fill:#0a0a0a}#db{cursor:grab;touch-action:pan-y}#db:active{cursor:grabbing}
+#splat g{transform:scale(.2);opacity:0;transition:transform 1s cubic-bezier(.15,1.3,.3,1),opacity .3s}#splat.in g{transform:none;opacity:1}
+</style></head><body>
+<script>document.documentElement.classList.add('js')</script>
+<svg id="ink" aria-hidden="true"></svg>
+<nav><a class="d" href="#top">Kurogane <b>鉄</b></a><div><a href="#iron">The iron</a><a href="#train">Training</a><a href="#plans">Membership</a><a href="#trial">Visit</a></div></nav>
+
+<section class="hero" id="top">
+<div><h1>Forge your next chapter.</h1><p>A strength club for people who want real coaching, honest iron and progress they can see page by page.</p><a class="btn" href="#trial">Book a free trial</a></div>
+<div class="figure rv"><span class="sfx d" aria-hidden="true">ドン!</span><svg class="sk" viewBox="0 0 600 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ink sketch of a muscular anime athlete curling a dumbbell"><defs><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(48)"><path d="M0 0V6" stroke="#0a0a0a" stroke-width="2"/></pattern><pattern id="x" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4M0 0H4" stroke="#0a0a0a" stroke-width="2"/></pattern><filter id="pen"><feTurbulence baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></defs><g id="fig" filter="url(#pen)"><path class="n" style="stroke-width:1" transform="rotate(0 300 330)" d="M300 -40V60"/><path class="n" style="stroke-width:2" transform="rotate(14 300 330)" d="M300 -10V85"/><path class="n" style="stroke-width:3" transform="rotate(28 300 330)" d="M300 20V110"/><path class="n" style="stroke-width:1" transform="rotate(42 300 330)" d="M300 50V60"/><path class="n" style="stroke-width:2" transform="rotate(44 300 330)" d="M300 80V85"/><path class="n" style="stroke-width:3" transform="rotate(58 300 330)" d="M300 -40V110"/><path class="n" style="stroke-width:1" transform="rotate(72 300 330)" d="M300 -10V60"/><path class="n" style="stroke-width:2" transform="rotate(86 300 330)" d="M300 20V85"/><path class="n" style="stroke-width:3" transform="rotate(88 300 330)" d="M300 50V110"/><path class="n" style="stroke-width:1" transform="rotate(102 300 330)" d="M300 80V60"/><path class="n" style="stroke-width:2" transform="rotate(116 300 330)" d="M300 -40V85"/><path class="n" style="stroke-width:3" transform="rotate(130 300 330)" d="M300 -10V110"/><path class="n" style="stroke-width:1" transform="rotate(132 300 330)" d="M300 20V60"/><path class="n" style="stroke-width:2" transform="rotate(146 300 330)" d="M300 50V85"/><path class="n" style="stroke-width:3" transform="rotate(160 300 330)" d="M300 80V110"/><path class="n" style="stroke-width:1" transform="rotate(174 300 330)" d="M300 -40V60"/><path class="n" style="stroke-width:2" transform="rotate(176 300 330)" d="M300 -10V85"/><path class="n" style="stroke-width:3" transform="rotate(190 300 330)" d="M300 20V110"/><path class="n" style="stroke-width:1" transform="rotate(204 300 330)" d="M300 50V60"/><path class="n" style="stroke-width:2" transform="rotate(218 300 330)" d="M300 80V85"/><path class="n" style="stroke-width:3" transform="rotate(220 300 330)" d="M300 -40V110"/><path class="n" style="stroke-width:1" transform="rotate(234 300 330)" d="M300 -10V60"/><path class="n" style="stroke-width:2" transform="rotate(248 300 330)" d="M300 20V85"/><path class="n" style="stroke-width:3" transform="rotate(262 300 330)" d="M300 50V110"/><path class="n" style="stroke-width:1" transform="rotate(264 300 330)" d="M300 80V60"/><path class="n" style="stroke-width:2" transform="rotate(278 300 330)" d="M300 -40V85"/><path class="n" style="stroke-width:3" transform="rotate(292 300 330)" d="M300 -10V110"/><path class="n" style="stroke-width:1" transform="rotate(306 300 330)" d="M300 20V60"/><path class="n" style="stroke-width:2" transform="rotate(308 300 330)" d="M300 50V85"/><path class="n" style="stroke-width:3" transform="rotate(322 300 330)" d="M300 80V110"/><path class="n" style="stroke-width:1" transform="rotate(336 300 330)" d="M300 -40V60"/><path class="n" style="stroke-width:2" transform="rotate(350 300 330)" d="M300 -10V85"/><path class="n" style="stroke-width:3" transform="rotate(352 300 330)" d="M300 20V110"/><path class="w" d="M262 228L215 258C222 300 222 330 230 362C240 420 258 460 254 510L244 568H356L346 510C342 460 360 420 370 362C378 330 378 300 385 258L338 228Z" /><path class="h" d="M340 300C372 300 378 270 385 260C380 330 372 380 356 430C345 465 348 510 356 566H322C330 500 318 420 340 300Z" /><path class="w" d="M298 272C272 254 236 260 222 300C232 348 270 358 298 336ZM302 272C328 254 364 260 378 300C368 348 330 358 302 336Z" /><path class="x" d="M224 308C244 345 270 348 298 326V338C270 362 234 350 224 308ZM302 326C330 348 356 345 376 308C368 352 330 364 302 338Z" /><path class="h" d="M318 270C350 262 370 280 376 302C362 335 335 345 312 335C345 320 350 290 318 270Z" /><path class="w" d="M296 356Q268 349 262 364L265 386Q280 396 296 388ZM304 356Q332 349 338 364L335 386Q320 396 304 388Z" /><path class="h" d="M304 378Q320 386 337 374L335 386Q320 396 304 388ZM268 384Q282 388 296 382V388Q280 396 268 384Z" /><path class="w" d="M296 398Q271 391 265 406L268 428Q280 438 296 430ZM304 398Q329 391 335 406L332 428Q320 438 304 430Z" /><path class="h" d="M304 420Q320 428 334 416L332 428Q320 438 304 430ZM268 426Q282 430 296 424V430Q280 438 268 426Z" /><path class="w" d="M296 440Q274 433 268 448L271 470Q280 480 296 472ZM304 440Q326 433 332 448L329 470Q320 480 304 472Z" /><path class="h" d="M304 462Q320 470 331 458L329 470Q320 480 304 472ZM268 468Q282 472 296 466V472Q280 480 268 468Z" /><path class="n" d="M300 260V345M300 350V520M232 350l28 18M236 372l25 17M242 395l21 15M368 350l-28 18M364 372l-25 17M358 395l-21 15M258 480Q272 525 292 552M342 480Q328 525 308 552M230 290Q262 270 292 282M370 290Q338 270 308 282" style="stroke-width:2.5"/><path class="w" d="M270 190L266 232Q240 250 215 258Q262 262 298 272Q338 262 385 258Q360 250 334 232L330 190Z" /><path class="x" d="M270 200Q300 242 330 200L332 232Q312 250 300 268Q288 250 268 232Z" /><path class="n" d="M274 214L296 264M326 214L304 264" style="stroke-width:2.5"/><path class="w" d="M156 322C128 362 122 412 138 448L178 456C202 424 218 372 224 312Z" /><path class="h" d="M224 312C216 372 202 424 178 456L162 450C188 410 180 370 224 312Z" /><path class="w" d="M138 440C112 478 118 532 142 592L170 590C178 540 198 492 180 450Z" /><path class="h" d="M180 450C198 492 178 540 170 590L156 590C162 530 176 500 180 450Z" /><path class="w" d="M220 256C172 244 138 282 150 348C176 366 208 338 226 296Z" /><path class="h" d="M226 296C208 338 176 366 150 348C186 344 204 318 226 270Z" /><path class="w" d="M140 590C126 610 132 642 158 646C182 644 188 616 172 590Z" /><path class="n" d="M136 612h34M138 626h34M168 596Q154 610 166 622M150 345Q170 385 145 430M192 330Q172 362 178 400M140 470Q162 510 150 578M163 462l-6 38" style="stroke-width:2"/><path class="w" d="M382 300C390 350 405 405 426 445C446 478 486 482 500 446C504 398 482 352 456 318Z" /><path class="h" d="M382 302C396 372 420 420 470 440C490 450 500 440 500 446C486 482 446 478 426 445C405 405 390 350 382 302Z" /><path class="w" d="M500 448C532 400 524 330 500 284L456 290C466 338 452 388 430 426C442 468 484 480 500 448Z" /><path class="h" d="M500 284C524 330 532 400 500 448C486 468 468 470 456 462C500 420 504 350 482 286Z" /><path class="w" d="M382 256C432 244 470 280 458 346C430 364 398 336 378 298Z" /><path class="h" d="M378 298C398 336 430 364 458 346C422 340 400 316 378 270Z" /><path class="n" d="M458 345Q436 380 434 420M400 320Q428 372 420 420M488 320Q472 372 478 420M466 300l4 44" style="stroke-width:2"/><path class="k" d="M416 250h124v20H416Z" /><path class="k" d="M392 214q11-8 22 0v92q-11 8-22 0Z" /><path class="k" d="M416 214q11-8 22 0v92q-11 8-22 0Z" /><path class="k" d="M518 214q11-8 22 0v92q-11 8-22 0Z" /><path class="k" d="M542 214q11-8 22 0v92q-11 8-22 0Z" /><path class="n" d="M398 222v70M548 222v70" style="stroke-width:1"/><path class="w" d="M452 292C436 268 444 236 466 230C496 224 514 250 502 290Z" /><path class="n" d="M450 244h38M448 258h40M450 274h38M490 236Q478 262 494 282" style="stroke-width:2"/><path class="w" d="M254 122C254 172 270 204 300 222C330 204 346 172 346 122Q300 70 254 122Z" /><path class="h" d="M346 130C344 176 328 204 300 222C322 188 324 160 320 130Z" /><path class="k" d="M262 148l30 9-3 4-22-3ZM338 148l-30 9 3 4 22-3Z" /><path class="w" d="M270 158q8 11 18 3M330 158q-8 11-18 3" /><path class="k" d="M276 158h7v6h-7ZM318 158h7v6h-7Z" /><path class="n" d="M258 136L294 154M342 136L306 154M301 164l-6 24 9 3M284 201q16-7 34-1M292 210h14" style="stroke-width:2.5"/><path class="k" d="M254 160L222 138L244 130L204 92L250 96L232 40L278 70L292 14L314 62L362 24L354 76L404 68L368 108L396 132L356 132L348 180L338 134L322 148L324 104L300 156L292 100L272 146L266 112Z" /><path class="n" d="M262 74L286 96M300 40l6 40M346 60l-20 34M230 70l24 24" style="stroke:#fff"/><path class="k" d="M244 540Q300 566 356 540L400 720L326 736L300 640L274 736L200 720Z" /><path class="n" d="M246 556Q300 582 354 556M262 580l-30 120M340 580l34 120M300 590v45" style="stroke:#fff"/></g></svg></div>
+</section>
+
+<div class="tape d" aria-hidden="true"><span>鍛えろ ✦ Lift heavy ✦ 強くなれ ✦ Show up ✦ 鍛えろ ✦ Lift heavy ✦ 強くなれ ✦ Show up ✦ </span><span>鍛えろ ✦ Lift heavy ✦ 強くなれ ✦ Show up ✦ 鍛えろ ✦ Lift heavy ✦ 強くなれ ✦ Show up ✦ </span></div>
+
+<div class="stage" id="iron"><section>
+<div class="ih"><h2>Feel the iron.</h2><p>Drag the dumbbell to turn it. Flick it and let it spin.</p></div>
+<div class="pit"><svg id="splat" viewBox="-500 -300 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<canvas id="db" tabindex="0" role="img" aria-label="3D dumbbell. Drag or use the arrow keys to rotate it."></canvas></div>
+</section></div>
+
+<section id="train"><h2 class="rv">Choose your training arc</h2><div class="grid">
+<article class="panel card rv"><svg class="draw" viewBox="0 0 200 130" aria-hidden="true"><path pathLength="1" d="M10 65H190M40 120l20-8M150 20l18-10"/><path pathLength="1" class="r" d="M35 25h20v80H35ZM145 25h20v80h-20Z"/><path pathLength="1" class="k" d="M58 38h14v54H58ZM128 38h14v54h-14Z"/></svg><h3>Strength</h3><p>Squat, bench and deadlift with coached technique and a plan that adds weight at your pace.</p></article>
+<article class="panel card rv"><svg class="draw" viewBox="0 0 200 130" aria-hidden="true"><path pathLength="1" class="r" d="M62 92V45q4-32 45-32t43 40q-2 28-30 39Z"/><path pathLength="1" class="r" d="M62 55q-28-6-24 18t36 14"/><path pathLength="1" class="w" d="M65 92h55v28H65Z"/><path pathLength="1" d="M158 30l24-12M162 55h28M158 80l22 12"/></svg><h3>Boxing</h3><p>Footwork, pads and bag rounds that build sharp conditioning. Beginners are welcome.</p></article>
+<article class="panel card rv"><svg class="draw" viewBox="0 0 200 130" aria-hidden="true"><path pathLength="1" d="M75 50q-18-42 25-42t25 42" stroke-width="12"/><path pathLength="1" class="b" d="M75 45h50q28 20 22 52l-12 25H65L53 97q-6-32 22-52Z"/><path pathLength="1" class="g" d="M106 58l-24 30h16l-6 24 28-34h-17Z"/></svg><h3>Conditioning</h3><p>Short, hard kettlebell and sled circuits, scaled so you finish tired and come back.</p></article>
+</div></section>
+
+<section><h2 class="rv">Your first three chapters</h2><div class="steps rv">
+<div><b>一</b><h3>Meet your coach</h3><p>Talk through your goal and any injuries, then try the main lifts.</p></div>
+<div><b>二</b><h3>Get your plan</h3><p>Receive a written program built around the days you can train.</p></div>
+<div><b>三</b><h3>Level up</h3><p>Log every session and review your progress together each month.</p></div>
+</div></section>
+
+<section id="plans"><h2 class="rv">Membership</h2><div class="grid">
+<article class="panel card rv"><h3>Rookie</h3><p class="price">₹1,500</p><ul><li>Gym floor access</li><li>One form check monthly</li><li>Billed monthly</li></ul><a class="btn" href="#trial">Try Rookie</a></article>
+<article class="panel card best rv"><h3>Fighter</h3><p class="price">₹2,800</p><ul><li>All group classes</li><li>Written training program</li><li>Most popular choice</li></ul><a class="btn" href="#trial">Try Fighter</a></article>
+<article class="panel card rv"><h3>Legend</h3><p class="price">₹5,500</p><ul><li>Everything in Fighter</li><li>Weekly personal coaching</li><li>Nutrition guidance</li></ul><a class="btn" href="#trial">Try Legend</a></article>
+</div></section>
+
+<section id="trial"><div class="panel cta rv"><h2>Your story starts with one rep.</h2><p>Leave your details to book a free trial session.</p>
+<form><input aria-label="Your name" placeholder="Your name" required><input aria-label="Phone number" type="tel" placeholder="Phone number" required><button class="btn">Book a free trial</button></form><p id="msg" role="status"></p></div></section>
+<footer><span class="d">Kurogane 鉄</span><span>Open daily, 5 am to 11 pm</span><a href="#top">Back to top</a></footer>
+<script>
+const $=s=>document.querySelector(s);
+$('form').addEventListener('submit',e=>{e.preventDefault();$('#msg').textContent='This is a preview, so your details were not sent. Connect a booking service to receive requests.'});
+document.querySelectorAll('.rv').forEach(el=>{
+ const c=()=>{if(el.getBoundingClientRect().top<innerHeight*.9){el.classList.add('in');removeEventListener('scroll',c)}};
+ addEventListener('scroll',c,{passive:true});requestAnimationFrame(c);
+});
+const ink=$('#ink'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let paths=[],table=[],drops=[],head,len=0,cur=0,busy=false,size='';
+function el(n,a){const x=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)x.setAttribute(k,a[k]);ink.appendChild(x);return x}
+function build(){
+ ink.style.height='0';
+ const w=document.body.clientWidth,h=document.body.scrollHeight;size=w+'x'+h;
+ ink.setAttribute('width',w);ink.setAttribute('height',h);ink.style.height=h+'px';ink.innerHTML='';
+ let x=w*.52,y=0,d=`M${x} 0`,i=0;
+ while(y<h-60){const ny=Math.min(y+360+(i%3)*70,h-40),nx=w*(i%2?[.9,.96,.83][i%3]:[.06,.14,.03][i%3]);
+  d+=` C${x+(i%2?-60:60)} ${y+(ny-y)*.6},${nx} ${y+(ny-y)*.35},${nx} ${ny}`;x=nx;y=ny;i++}
+ const k=w<820?.55:1;
+ paths=[[20,0,1],[7,17,.85],[2,-19,.7],[1.5,29,.4]].map(([s,o,a])=>el('path',{d,'stroke-width':s*k,opacity:a,transform:`translate(${o*k} 0)`}));
+ len=paths[0].getTotalLength();
+ paths.forEach(p=>{p.style.strokeDasharray=len});
+ table=[];for(let n=0;n<=500;n++){const q=paths[0].getPointAtLength(len*n/500);table.push(q.y)}
+ drops=[];for(let n=8;n<500;n+=17){const q=paths[0].getPointAtLength(len*n/500);
+  [[34,-12,7],[50,8,3],[-30,22,4]].forEach(([dx,dy,r])=>drops.push({n:el('circle',{cx:q.x+dx*k,cy:q.y+dy,r:0}),y:q.y,r:r*k}))}
+ head=el('circle',{r:15*k});cur=calm?len:Math.min(cur,len);tick()
+}
+function target(){if(calm)return len;const y=scrollY+innerHeight*.72;let n=table.findIndex(v=>v>=y);return n<0?len:len*n/500}
+function paint(){
+ paths.forEach(p=>p.style.strokeDashoffset=len-cur);
+ const q=paths[0].getPointAtLength(cur);head.setAttribute('cx',q.x);head.setAttribute('cy',q.y);
+ drops.forEach(o=>o.n.setAttribute('r',q.y>o.y?o.r:0))
+}
+function step(){const t=target();cur+=(t-cur)*.07;if(Math.abs(t-cur)<.5){cur=t;busy=false}paint();if(busy)requestAnimationFrame(step)}
+function tick(){if(!busy){busy=true;requestAnimationFrame(step)}}
+addEventListener('scroll',tick,{passive:true});
+new ResizeObserver(()=>{if(size!==document.body.clientWidth+'x'+document.body.scrollHeight)build()}).observe(document.body);
+</script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{const sp=document.getElementById('splat');let n=7;const R=()=>(n=n*16807%2147483647)/2147483647;
+let h='<g><ellipse rx="300" ry="170" fill="#000" opacity=".06"/>';
+for(let i=0;i<70;i++){const t=R()*6.283,c=Math.cos(t),q=Math.sin(t),r=230+R()*90,L=20+R()*R()*170,w=2+R()*9;
+h+=`<path d="M${c*r-q*w} ${q*r*.7+c*w}L${c*(r+L)} ${q*(r+L)*.7}L${c*r+q*w} ${q*r*.7-c*w}Z"/><circle cx="${c*(r+L+R()*50)}" cy="${q*(r+L+30)*.7}" r="${1+R()*R()*13}"/>`}
+for(const[x,y,z]of[[-300,-120,55],[310,130,70],[250,-160,28],[-260,160,34]]){let d='';for(let i=0;i<22;i++){const t=i/22*6.283,r=z*(i%2?.7+R()*.3:1+R()*.8);d+=(i?'L':'M')+(x+Math.cos(t)*r)+' '+(y+Math.sin(t)*r)}h+=`<path d="${d}Z"/>`}
+sp.innerHTML=h+'</g>';
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){sp.classList.add('in');o.disconnect()}},{threshold:.2}).observe(sp);
+const cv=document.getElementById('db');let ren;
+try{ren=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){cv.after('The 3D dumbbell could not load on this device.');return}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputEncoding=THREE.sRGBEncoding;
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,60),g=new THREE.Group();sc.add(g,new THREE.HemisphereLight(0xffffff,0x333333,.9));
+for(const[x,y,z,i]of[[3,5,6,1.4],[-6,2,-3,1.2],[5,-3,2,.5]]){const l=new THREE.DirectionalLight(0xffffff,i);l.position.set(x,y,z);sc.add(l)}
+const mat=(c,r)=>new THREE.MeshStandardMaterial({color:c,metalness:.55,roughness:r}),iron=mat(0x1d1b1c,.42),steel=mat(0x55535a,.32);
+const add=(geo,m,x)=>{const o=new THREE.Mesh(geo,m);o.rotation.z=Math.PI/2;o.position.x=x;g.add(o);return o};
+const cyl=(r,l,m,x,k=48)=>add(new THREE.CylinderGeometry(r,r,l,k),m,x);
+const plate=(r,t,x)=>{const h=t/2;add(new THREE.LatheGeometry([[.25,-h*.7],[r*.45,-h*.7],[r*.5,-h*.5],[r*.78,-h*.5],[r*.84,-h],[r-.07,-h],[r,-h+.07],[r,h-.07],[r-.07,h],[r*.84,h],[r*.78,h*.5],[r*.5,h*.5],[r*.45,h*.7],[.25,h*.7]].map(a=>new THREE.Vector2(a[0],a[1])),72),iron,x)};
+cyl(.2,5.4,steel,0);
+for(const d of[-1,1]){plate(1.45,.42,d*1.4);plate(1.12,.36,d*1.82);cyl(.36,.22,steel,d*2.13,10);cyl(.27,.16,steel,d*1.12);
+for(let i=0;i<8;i++){const t=add(new THREE.TorusGeometry(.215,.045,8,32),steel,d*(2.28+i*.075));t.rotation.set(0,Math.PI/2,0)}}
+let rx=.18,ry=-.5,vx=0,vy=.006,drag=null,seen=false;
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);vx=vy=0};
+cv.onpointermove=e=>{if(!drag)return;vy=(e.clientX-drag[0])*.008;vx=(e.clientY-drag[1])*.006;ry+=vy;rx+=vx;drag=[e.clientX,e.clientY]};
+cv.onpointerup=cv.onpointercancel=()=>drag=null;
+cv.onkeydown=e=>{const k={ArrowLeft:[0,-.08],ArrowRight:[0,.08],ArrowUp:[-.06,0],ArrowDown:[.06,0]}[e.key];if(k){e.preventDefault();[vx,vy]=k}};
+const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.position.z=Math.max(11,15/cam.aspect);cam.updateProjectionMatrix()};
+new ResizeObserver(fit).observe(cv);new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function f(){requestAnimationFrame(f);if(!seen)return;if(!drag){ry+=vy;rx+=vx;vx*=.93;vy+=((calm?0:.005)-vy)*.03}rx=Math.max(-.9,Math.min(.9,rx));g.rotation.set(rx,ry,-.05);ren.render(sc,cam)})()})();
+</script>
+</body></html>
